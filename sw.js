@@ -1,0 +1,5 @@
+// Tin Wolf service worker: system notifications + installable app
+self.addEventListener("install",e=>self.skipWaiting());
+self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
+self.addEventListener("fetch",e=>{});
+self.addEventListener("notificationclick",e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:"window"}).then(l=>{for(const c of l){if("focus" in c)return c.focus()}if(self.clients.openWindow)return self.clients.openWindow("./")}))});
